@@ -1,0 +1,119 @@
+---
+import { PHONE, TELEGRAM } from "../data/objects";
+---
+<section id="vnesok" class="section calc" data-rec="R-004" aria-labelledby="vnesok-h">
+  <div class="container grid">
+    <h2 id="vnesok-h">Там, де перший внесок — 30%</h2>
+    <p class="lede">Решту сплачуєте рівними платежами до 12 або 24 місяців, залежно від об'єкта. Без прихованих відсотків, з достроковим погашенням.</p>
+
+    <div class="inputs js-only" role="group" aria-label="Дані для розрахунку">
+      <div class="field">
+        <label for="cost">Вартість квартири, ₴</label>
+        <input id="cost" type="text" inputmode="numeric" autocomplete="off" maxlength="11" aria-describedby="cost-hint" />
+        <p id="cost-hint" class="small hint">Суму назве менеджер для обраної квартири</p>
+      </div>
+      <div class="field">
+        <label for="share">Перший внесок, <output id="share-out" for="share">30%</output></label>
+        <input id="share" type="range" min="30" max="90" step="5" value="30" />
+      </div>
+      <div class="field">
+        <span id="term-l">Строк</span>
+        <div class="seg" role="group" aria-labelledby="term-l">
+          <button type="button" data-term="12" aria-pressed="false">12 місяців</button>
+          <button type="button" data-term="24" aria-pressed="true">24 місяці</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result js-only" aria-live="polite" aria-atomic="true">
+      <p class="label">Щомісячний платіж</p>
+      <p class="sum is-empty" id="sum">Введіть вартість квартири</p>
+      <p class="parts" id="parts">Внесок і платіж з'являться тут одразу</p>
+    </div>
+
+    <p class="foot small muted">Орієнтовний розрахунок: (вартість − внесок) ÷ кількість місяців. Точні умови залежать від об'єкта, їх назве менеджер:
+      <a href={PHONE}>телефоном</a> або <a href={TELEGRAM} rel="noopener">у Telegram</a>.</p>
+  </div>
+</section>
+
+<style>
+  .calc { background: var(--mist); }
+  .grid { display: grid; gap: var(--space-5); }
+  h2 { max-width: 14ch; text-wrap: balance; }
+  .lede { max-width: 48ch; }
+  .inputs { display: grid; gap: var(--space-4); }
+  .field { display: grid; gap: var(--space-2); }
+  .field label, #term-l { font-weight: 550; }
+  #cost { width: 100%; height: 64px; padding-inline: var(--space-3); background: var(--paper); border: 1px solid var(--muted); font-family: var(--font-display); font-weight: 550; font-size: 1.75rem; }
+  #cost[aria-invalid="true"] { border: 2px solid var(--ink); }
+  .hint { color: var(--muted); }
+  .hint.is-error { color: var(--ink); font-weight: 600; }
+  #share { width: 100%; height: 48px; margin: 0; accent-color: var(--bronze-deep); cursor: pointer; }
+  .calc .seg { --mist: var(--paper); }
+  .label { font-weight: 550; }
+  .sum { margin-block: var(--space-3) var(--space-4); font-family: var(--font-display); font-weight: 600; font-size: var(--text-figure); line-height: 1; letter-spacing: -.04em; color: var(--bronze-deep); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sum.is-empty { white-space: normal; font-size: var(--text-h3, 1.5rem); line-height: 1.2; letter-spacing: -.01em; color: var(--muted); }
+  .foot { max-width: 70ch; }
+  .foot a { text-underline-offset: .25em; }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-7); row-gap: var(--space-6); }
+    .lede { align-self: end; }
+    .result { display: flex; flex-direction: column; border-top: 1px solid var(--ink); padding-top: var(--space-4); }
+    .sum { margin-block: auto; }
+    .foot { grid-column: 2; }
+  }
+</style>
+
+<script>
+  const cost = document.querySelector<HTMLInputElement>("#cost")!;
+  const share = document.querySelector<HTMLInputElement>("#share")!;
+  const shareOut = document.querySelector<HTMLOutputElement>("#share-out")!;
+  const hint = document.querySelector<HTMLElement>("#cost-hint")!;
+  const sum = document.querySelector<HTMLElement>("#sum")!;
+  const parts = document.querySelector<HTMLElement>("#parts")!;
+  const terms = [...document.querySelectorAll<HTMLButtonElement>("[data-term]")];
+  const hintText = hint.textContent!;
+  let term = 24;
+  const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+
+  function update() {
+    const value = Number(cost.value.replace(/\D/g, ""));
+    const typed = cost.value.trim() !== "";
+    const negative = /^\s*[-−–]/.test(cost.value);
+    const pct = Number(share.value);
+    shareOut.textContent = `${pct}%`;
+    const bad = typed && (value <= 0 || negative);
+    cost.setAttribute("aria-invalid", String(bad));
+    hint.textContent = bad ? "Введіть суму, більшу за нуль, лише цифрами" : hintText;
+    hint.classList.toggle("is-error", bad);
+    sum.classList.toggle("is-empty", value <= 0 || negative);
+    if (value <= 0 || negative) {
+      sum.textContent = "Введіть вартість квартири";
+      parts.textContent = "Внесок і платіж з'являться тут одразу";
+      return;
+    }
+    const first = Math.round((value * pct) / 100);
+    sum.textContent = `${fmt((value - first) / term)}\u00a0₴`;
+    parts.textContent = `Перший внесок ${fmt(first)}\u00a0₴, решта ${fmt(value - first)}\u00a0₴ за ${term}\u00a0${term === 24 ? "місяці" : "місяців"}`;
+  }
+
+  cost.addEventListener("input", () => {
+    // Group digits while typing and keep the caret after the same digit
+    const digitsBefore = cost.value.slice(0, cost.selectionStart ?? 0).replace(/\D/g, "").length;
+    const digits = cost.value.replace(/\D/g, "").slice(0, 9);
+    if (digits && !/^\s*[-−–]/.test(cost.value)) {
+      cost.value = fmt(Number(digits));
+      let pos = 0;
+      for (let seen = 0; pos < cost.value.length && seen < digitsBefore; pos++) if (/\d/.test(cost.value[pos])) seen++;
+      cost.setSelectionRange(pos, pos);
+    }
+    update();
+  });
+  share.addEventListener("input", update);
+  terms.forEach((b) => b.addEventListener("click", () => {
+    term = Number(b.dataset.term);
+    terms.forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+    update();
+  }));
+  update();
+</script>

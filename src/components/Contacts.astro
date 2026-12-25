@@ -1,0 +1,24 @@
+---
+import { PHONE, PHONE_TEXT, TELEGRAM } from "../data/objects";
+---
+<section id="kontakty" class="on-dark contacts" data-rec="R-006" aria-labelledby="kon-h">
+  <div class="container">
+    <h2 id="kon-h">Там, де можна про все розпитати</h2>
+    <a class="phone" href={PHONE}>{PHONE_TEXT}</a>
+    <div class="grid">
+      <div class="tg"><a class="btn btn--light" href={TELEGRAM} rel="noopener">Написати в Telegram</a></div>
+      <div><h3>Тернопіль</h3><p>Головний офіс<br />вул. Родини Барвінських, 3<br />Пн–Пт 09:00–18:00</p></div>
+      <div><h3>Львів</h3><p>Відділ продажу<br />просп. Свободи, 12, оф. 4<br />Пн–Пт 09:00–18:00</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts { background: var(--ink); padding-block: var(--section) var(--space-6); }
+  h2 { max-width: 18ch; }
+  .phone { display: block; width: fit-content; margin-block: var(--space-5); font-family: var(--font-display); font-weight: 600; font-size: clamp(2.5rem, 11.4vw, 10.5rem); line-height: 1; letter-spacing: -.045em; white-space: nowrap; text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+  .phone:hover { color: var(--mist); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .12em; }
+  .grid { display: grid; gap: var(--space-5); }
+  .grid p { margin-top: var(--space-2); }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-4); } .phone { margin-block: var(--space-6); } }
+</style>

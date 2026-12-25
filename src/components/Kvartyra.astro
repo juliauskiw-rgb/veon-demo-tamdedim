@@ -1,0 +1,40 @@
+---
+---
+<section id="kvartyra" class="section on-dark kv" aria-labelledby="kv-h">
+  <div class="container grid">
+    <div class="a">
+      <h2 id="kv-h">Там, де опалення вмикаєте ви</h2>
+      <p>У кожної квартири індивідуальна система опалення та лічильники. Коли починати сезон і скільки градусів у кімнаті, вирішуєте самі.</p>
+    </div>
+    <div class="b">
+      <h3>Без довгих темних коридорів</h3>
+      <p>Просторі кухні-вітальні, місце під гардеробну, ніші для шаф.</p>
+    </div>
+    <div class="c">
+      <h3>Паркомісце передбачене для кожної родини</h3>
+      <p>Широкі заїзди, окремо від пішоходів.</p>
+    </div>
+    <div class="d">
+      <h3>Будуємо лише з дозвільними документами</h3>
+      <p>На ділянці у власності або в оренді.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kv { background: var(--bronze-deep); }
+  .grid { display: grid; gap: var(--space-6); }
+  h2 { font-size: clamp(2.5rem, 1rem + 6.6vw, 6.5rem); line-height: 1; letter-spacing: -.035em; }
+  p { max-width: 46ch; margin-top: var(--space-3); }
+  .b h3 { font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem); line-height: 1.06; letter-spacing: -.02em; }
+  .c h3 { font-size: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-7); }
+    .a { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+    .a h2 { grid-column: 1 / 9; }
+    .a p { grid-column: 9 / -1; margin: 0; }
+    .b { grid-column: 1 / 6; }
+    .c { grid-column: 6 / 10; }
+    .d { grid-column: 10 / -1; }
+  }
+</style>

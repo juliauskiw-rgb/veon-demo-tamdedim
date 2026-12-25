@@ -1,0 +1,172 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { buildings, due, price, PHONE, SOON } from "../data/objects";
+const years = [...new Set(buildings.map((b) => b.year))];
+---
+<section id="adresy" class="section" data-rec="R-003" aria-labelledby="adresy-h">
+  <div class="container">
+    <div class="top">
+      <h2 id="adresy-h">Вісім адрес. Перша здача — у 2027-му</h2>
+      <div class="controls js-only">
+        <div class="seg" role="group" aria-label="Місто">
+          <button type="button" data-city="all" aria-pressed="true">Усі</button>
+          <button type="button" data-city="ternopil" aria-pressed="false">Тернопіль</button>
+          <button type="button" data-city="lviv" aria-pressed="false">Львів</button>
+        </div>
+        <div class="seg" role="group" aria-label="Порядок">
+          <button type="button" data-sort="due" aria-pressed="true">За здачею</button>
+          <button type="button" data-sort="price" aria-pressed="false">За ціною</button>
+        </div>
+        <p class="small muted count" aria-live="polite">Показано 8 з 8</p>
+      </div>
+    </div>
+
+    <div class="axis">
+      {years.map((y) => (
+        <div class="group">
+          <p class="year">{y}</p>
+          <ul class="rows">
+            {buildings.filter((b) => b.year === y).map((b) => (
+              <li class:list={["row", { "is-open": b.id === "central" }]} data-city={b.city} data-price={b.currency === "$" ? 1e9 : b.price} data-due={b.year * 10 + b.quarter} data-year={b.year}>
+                <div class="line">
+                  <h3><button type="button" aria-expanded={b.id === "central" ? "true" : "false"} aria-controls={`p-${b.id}`}>{b.name}</button></h3>
+                  <p class="due">{due(b)}</p>
+                  <p class="price">{price(b)}</p>
+                  <p class="where small">{b.address}<br />{b.floors} поверхів</p>
+                  <span class="sign" aria-hidden="true"></span>
+                </div>
+                <div class:list={["panel", { two: b.second }]} id={`p-${b.id}`}>
+                  <figure class="big">
+                    <Image src={b.image} alt={b.alt} width={1280} widths={[640, 960, 1280]} sizes="(min-width: 1440px) 660px, (min-width: 1024px) 48vw, 100vw" quality={70} format="webp" loading="lazy" />
+                  </figure>
+                  <div class="aside">
+                    {b.second && <Image class="second" src={b.second} alt={b.secondAlt!} width={960} widths={[480, 640, 960]} sizes="(min-width: 1024px) 340px, 100vw" quality={70} format="webp" loading="lazy" />}
+                    <p>{b.note}</p>
+                    <p class="go"><a class="link" href={PHONE} aria-label={`Подзвонити щодо ${b.name}`}>Подзвонити</a><FutureLink note={SOON} class="future">Сторінка об'єкта</FutureLink></p>
+                    <p class="small muted">Візуалізація</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="note muted">Вказано початкові ціни. За що саме вказано ціну, уточніть у менеджера: <a href={PHONE}>067 350 31 13</a>. ЖК Central у доларах, тому за ціною стоїть окремо, після гривневих.</p>
+  </div>
+</section>
+
+<style>
+  .top { display: grid; gap: var(--space-5); margin-bottom: var(--space-5); }
+  h2 { max-width: 15ch; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+  .group { border-top: 1px solid var(--ink); }
+  .year { position: sticky; top: var(--header-h); z-index: var(--z-sticky); padding-block: var(--space-2); background: var(--paper); font-family: var(--font-display); font-weight: 600; font-size: 3.5rem; line-height: 1; letter-spacing: -.04em; color: var(--bronze-deep); }
+  .row { border-top: 1px solid var(--mist); background: var(--paper); }
+  .line { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-1) var(--space-3); padding-block: var(--space-4); transition: background-color var(--dur-fast) var(--ease-out); }
+  h3 { grid-column: 1; }
+  h3 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; }
+  h3 button::after { content: ""; position: absolute; inset: 0; }
+  h3 button:focus-visible { outline: none; }
+  h3 button:focus-visible::after { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .due, .price { font-family: var(--font-display); font-weight: 500; line-height: 1.3; }
+  .due { grid-column: 1; }
+  .price { grid-column: 1; }
+  .where { grid-column: 1; color: var(--muted); }
+  .sign { grid-column: 2; grid-row: 1; position: relative; width: 24px; height: 24px; margin-top: 2px; }
+  .sign::before, .sign::after { content: ""; position: absolute; left: 3px; right: 3px; top: 11px; height: 2px; background: var(--bronze-deep); }
+  .sign::after { transform: rotate(90deg); }
+  .row.is-open .sign::after { transform: none; }
+  html:not(.js) .sign { display: none; }
+  .panel { display: grid; gap: var(--space-4); padding-bottom: var(--space-5); }
+  :global(.js) .row:not(.is-open) .panel { display: none; }
+  .big img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .second { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: var(--space-4); }
+  .go { display: flex; flex-wrap: wrap; column-gap: var(--space-4); align-items: center; margin-block: var(--space-2); }
+  .go :global(.future) { min-height: 48px; color: var(--muted); }
+  .note a { text-underline-offset: .25em; }
+  .note { max-width: 60ch; margin-top: var(--space-5); }
+
+  @media (min-width: 1024px) {
+    .top { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-bottom: var(--space-6); }
+    .controls { display: grid; grid-template-columns: auto auto; justify-content: end; }
+    .count { grid-column: 1 / -1; grid-row: 2; text-align: right; }
+    .group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--space-4); }
+    .year { align-self: start; padding-block: var(--space-4); font-size: 6.5rem; line-height: .85; }
+    .row:first-child { border-top: 0; }
+    .line { grid-template-columns: minmax(0, 1.75fr) minmax(0, .7fr) minmax(0, .8fr) minmax(0, 1.25fr) 24px; align-items: start; column-gap: var(--space-4); padding: 28px var(--space-3); margin-inline: calc(-1 * var(--space-3)); }
+    .line:hover { background: var(--mist); }
+    .row.is-open .line:hover { background: transparent; }
+    .due, .price, .where { grid-column: auto; }
+    .due, .price { font-size: 1.25rem; padding-top: var(--space-1); }
+    .where { padding-top: var(--space-1); }
+    .sign { grid-column: 5; margin: 4px 0 0; }
+    .panel { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); padding-bottom: var(--space-6); }
+    .aside { display: flex; flex-direction: column; justify-content: flex-end; }
+    .panel.two .aside { justify-content: flex-start; }
+    .second { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 359px) { h3 { font-size: 1.25rem; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { h3 { font-size: 1.1875rem; line-height: 1.5; } .year { font-size: 5rem; } .line { column-gap: var(--space-3); } .due, .price { font-size: 1.0625rem; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("#adresy")!;
+  const axis = root.querySelector<HTMLElement>(".axis")!;
+  const count = root.querySelector<HTMLElement>(".count")!;
+  const rows = [...root.querySelectorAll<HTMLElement>(".row")];
+  const groupTpl = axis.querySelector<HTMLElement>(".group")!.cloneNode(true) as HTMLElement;
+  groupTpl.querySelector(".rows")!.replaceChildren();
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = "cubic-bezier(.2,.7,.2,1)";
+  let city = "all";
+  let sort: "due" | "price" = "due";
+
+  function render() {
+    const before = new Map(rows.filter((r) => r.isConnected).map((r) => [r, r.getBoundingClientRect().top]));
+    const list = rows
+      .filter((r) => city === "all" || r.dataset.city === city)
+      .sort((a, b) => Number(a.dataset[sort]) - Number(b.dataset[sort]) || rows.indexOf(a) - rows.indexOf(b));
+    // Consecutive objects of the same year share one mark on the axis
+    const groups: HTMLElement[] = [];
+    let year = "";
+    for (const r of list) {
+      if (r.dataset.year !== year) {
+        year = r.dataset.year!;
+        const g = groupTpl.cloneNode(true) as HTMLElement;
+        g.querySelector(".year")!.textContent = year;
+        groups.push(g);
+      }
+      groups[groups.length - 1].querySelector(".rows")!.append(r);
+    }
+    axis.replaceChildren(...groups);
+    count.textContent = `Показано ${list.length} з ${rows.length}`;
+    if (still.matches) return;
+    const duration = matchMedia("(min-width: 1024px)").matches ? 400 : 250;
+    for (const r of list) {
+      const old = before.get(r);
+      const dy = old === undefined ? 0 : old - r.getBoundingClientRect().top;
+      if (dy) r.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration, easing: ease });
+      else if (old === undefined) r.animate([{ opacity: 0 }, { opacity: 1 }], { duration, easing: ease });
+    }
+  }
+
+  root.querySelector(".controls")!.addEventListener("click", (e) => {
+    const btn = (e.target as Element).closest("button");
+    if (!btn) return;
+    if (btn.dataset.city) city = btn.dataset.city; else sort = btn.dataset.sort as typeof sort;
+    btn.parentElement!.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+
+  rows.forEach((row) => {
+    const btn = row.querySelector<HTMLButtonElement>("h3 button")!;
+    const panel = row.querySelector<HTMLElement>(".panel")!;
+    btn.addEventListener("click", () => {
+      const open = row.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      if (open && !still.matches) panel.animate([{ opacity: 0, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }], { duration: 300, easing: ease });
+    });
+  });
+</script>

@@ -1,0 +1,41 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import Prostir from "../components/Prostir.astro";
+import Calculator from "../components/Calculator.astro";
+import Yevidnovlennia from "../components/Yevidnovlennia.astro";
+import Kvartyra from "../components/Kvartyra.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import render from "../assets/prostir.webp";
+
+const heroImg = { widths: [640, 960, 1280, 1600, 1920], sizes: "(min-width: 1024px) 66vw, 130vw", quality: 62 };
+const preload = await getImage({ src: render, width: 1280, format: "webp", ...heroImg });
+const address = (streetAddress: string, addressLocality: string) => ({ "@type": "PostalAddress", streetAddress, addressLocality, addressCountry: "UA" });
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Там Де Дім",
+  telephone: "+380673503113",
+  address: [address("вул. Родини Барвінських, 3", "Тернопіль"), address("просп. Свободи, 12, оф. 4", "Львів")],
+  sameAs: ["https://www.instagram.com/tamdedim", "https://www.facebook.com/tamdedim", "https://www.tiktok.com/@tamdedim", "https://www.youtube.com/@tamdedim"],
+};
+---
+<Base lang="uk" title="Квартири від забудовника в Тернополі та Львові | Там Де Дім" description="Порівняйте адреси «Там Де Дім» у Тернополі та Львові: строки здачі, ціни від забудовника, розтермінування з внеском 30%. Телефон 067 350 31 13">
+  <Fragment slot="head">
+    <link rel="preload" as="image" type="image/webp" href={preload.src} imagesrcset={preload.srcSet.attribute} imagesizes={heroImg.sizes} fetchpriority="high" />
+    <script type="application/ld+json" data-rec="R-008" is:inline set:html={JSON.stringify(org)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero {...heroImg} />
+  <Catalog />
+  <Prostir />
+  <Calculator />
+  <Yevidnovlennia />
+  <Kvartyra />
+  <Contacts />
+  <Footer slot="footer" />
+</Base>

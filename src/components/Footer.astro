@@ -1,0 +1,28 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/tam-de-dim_logo.svg?url";
+import { SOON } from "../data/objects";
+const future = ["Вибір квартири", "Хід будівництва", "Про компанію", "Новини", "Кар'єра"];
+const social = [["Instagram", "https://www.instagram.com/tamdedim"], ["Facebook", "https://www.facebook.com/tamdedim"], ["TikTok", "https://www.tiktok.com/@tamdedim"], ["YouTube", "https://www.youtube.com/@tamdedim"]];
+---
+<footer class="on-dark footer">
+  <div class="container inner">
+    <a class="plate" href="#hero" aria-label="Там Де Дім, на початок сторінки"><img src={logo} width="184" height="60" alt="Там Де Дім, будівельна компанія" /></a>
+    <p class="name">Там Де Дім, будівельна компанія</p>
+    <ul aria-label="Соцмережі">{social.map(([n, u]) => <li><a href={u} rel="noopener">{n}</a></li>)}</ul>
+    <ul aria-label="Майбутні розділи" class="future">{future.map((f) => <li><FutureLink note={SOON}>{f}</FutureLink></li>)}</ul>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); padding-bottom: var(--space-5); font-size: var(--text-small); }
+  .inner { display: grid; gap: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--on-dark-line); }
+  .plate { justify-self: start; padding: var(--space-3) var(--space-4); background: var(--paper); }
+  ul { display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
+  li a, li :global(.future-link) { display: inline-flex; align-items: center; min-height: 48px; }
+  li a { text-underline-offset: .3em; }
+  li a:hover { text-decoration-thickness: 2px; }
+  .future { color: var(--mist); }
+  .footer :global(.future-link__note) { background: var(--paper); color: var(--ink); top: auto; bottom: 100%; }
+  @media (min-width: 1024px) { .inner { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-6); row-gap: 0; } .plate { grid-row: 1 / 3; align-self: center; } .name { grid-column: 1 / -1; order: 3; } ul { justify-content: flex-end; } }
+</style>

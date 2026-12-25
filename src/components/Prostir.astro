@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import yard from "../assets/prostir-1.webp";
+import door from "../assets/prostir-8.webp";
+import drive from "../assets/prostir-10.webp";
+const walk = [["2 хв", "автобусна зупинка"], ["3 хв", "спортклуб «Колізей»"], ["5 хв", "АТБ"], ["7 хв", "дитячий садок"]];
+---
+<section id="prostir" aria-labelledby="prostir-h">
+  <div class="container head">
+    <h2 id="prostir-h">Там, де двір залишили без авто</h2>
+    <p>ЖК «Простір», вул. Текстильна. П'ять секцій по 10 поверхів, зелений двір із дитячим майданчиком.</p>
+  </div>
+  <figure class="yard">
+    <Image src={yard} alt="Двір ЖК «Простір» згори: дитячий майданчик, дерева, доріжки без машин" width={1280} widths={[640, 960, 1280, 1920]} sizes="(min-width: 768px) 100vw, 160vw" quality={66} format="webp" loading="lazy" />
+  </figure>
+  <div class="container pair">
+    <figure class="drive">
+      <Image src={drive} alt="В'їзд до підземного паркінгу під заокругленим кутом будинку" width={1280} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 58vw, 100vw" quality={70} format="webp" loading="lazy" />
+      <figcaption class="small muted">Візуалізація. Для авто передбачено дворівневий підземний паркінг.</figcaption>
+    </figure>
+    <div class="text">
+      <figure><Image src={door} alt="Мама з візочком біля скляного входу на рівні тротуару" width={960} widths={[480, 640, 960]} sizes="(min-width: 1024px) 33vw, 100vw" quality={70} format="webp" loading="lazy" />
+        <figcaption class="small muted">Візуалізація. Входи без порогів.</figcaption>
+      </figure>
+      <p class="sizes">Площа від 42,97 м², стеля 2,7 м</p>
+      <dl aria-label="Пішки від будинку">
+        {walk.map(([t, p]) => <div><dt>{p}</dt><dd>{t} пішки</dd></div>)}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+  .head p { max-width: 46ch; }
+  .yard { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+  .yard img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 50%; }
+  .pair { display: grid; gap: var(--space-5); padding-block: var(--space-4) var(--section); }
+  .pair img { width: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+  figcaption { padding-top: var(--space-2); }
+  .sizes { margin-top: var(--space-5); font-family: var(--font-display); font-weight: 550; font-size: var(--text-h3); line-height: 1.2; }
+  dl { margin-top: var(--space-3); }
+  dl div { display: flex; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-2); border-top: 1px solid var(--mist); }
+  dd { white-space: nowrap; font-weight: 550; }
+  @media (min-width: 768px) { .yard img { aspect-ratio: 16 / 9; max-height: 860px; object-position: 50% 60%; } }
+  @media (min-width: 1024px) {
+    .head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--space-4); }
+    .pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-6); padding-top: var(--space-6); }
+    .drive { display: flex; flex-direction: column; }
+    .drive img { flex: 1; min-height: 0; height: 0; }
+    .text img { aspect-ratio: 16 / 9; }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+import { Image } from "astro:assets";
+import { answers, byId, due, price, PHONE } from "../data/objects";
+interface Props { widths: number[]; sizes: string; quality: number; }
+const { widths, sizes, quality } = Astro.props;
+const list = answers.map((a) => ({ ...a, b: byId(a.id) }));
+const first = list[0];
+---
+<section id="hero" class="hero on-dark" data-rec="R-001,R-002,R-007">
+  <div class="head container">
+    <h1><span class="h1-main">Там, де буде ваш дім:</span> <span class="h1-sub">квартири <span class="nowrap">в Тернополі та Львові</span></span></h1>
+    <div class="actions">
+      <a class="btn btn--light" href="#adresy">Порівняти адреси
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 1.5v12M3 9l5 5 5-5" /></svg>
+      </a>
+      <a class="link" href={PHONE}>Подзвонити</a>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="media" id="hero-media">
+      {list.map(({ b }, i) => (
+        <Image src={b.image} width={1280} alt={b.alt} widths={widths} sizes={sizes} quality={quality} format="webp" data-id={b.id} class="render" hidden={i > 0}
+          loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding={i === 0 ? "sync" : "async"} />
+      ))}
+    </div>
+    <div class="side">
+      <div class="answers" role="group" aria-label="Закінчіть речення «Там, де…»">
+        {list.map(({ b, text, extra }, i) => (
+          <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-id={b.id} data-name={b.name} data-address={b.address} data-price={price(b)} data-due={`Здача ${due(b)}`} data-extra={extra}>{text}</button>
+        ))}
+      </div>
+      <div class="facts" aria-live="polite">
+        <p class="name" data-f="name">{first.b.name}</p>
+        <p data-f="address">{first.b.address}</p>
+        <p class="pair"><span data-f="price">{price(first.b)}</span><span data-f="due">Здача {due(first.b)}</span><span data-f="extra">{first.extra}</span></p>
+      </div>
+    </div>
+    <p class="caption small">Візуалізація, <span data-f="name">{first.b.name}</span></p>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow-x: clip; padding-top: var(--space-4); }
+  .hero::before { content: ""; position: absolute; inset: 0; background: var(--bronze-deep); }
+  .head, .stage { position: relative; }
+  h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; }
+  .h1-main { display: block; font-size: var(--text-h1); line-height: 1; }
+  .h1-sub { display: block; margin-top: var(--space-2); font-size: var(--text-h1-sub); line-height: 1.12; font-weight: 450; letter-spacing: -.02em; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); row-gap: var(--space-1); margin-top: var(--space-4); }
+  .actions .btn { gap: var(--space-2); }
+  .media { position: relative; margin-top: var(--space-4); aspect-ratio: 4 / 3; background: var(--bronze); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); overflow: hidden; }
+  .render { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .render[hidden] { display: none; }
+  .answers button { display: block; width: 100%; min-height: 52px; padding: var(--space-2) var(--gutter); text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--on-dark-line); font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.01em; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .answers button:hover { background: var(--bronze-press); }
+  .answers button:active { transform: translateY(1px); }
+  .answers button:focus-visible { outline-offset: -5px; }
+  .answers button[aria-pressed="true"] { background: var(--paper); color: var(--ink); --focus: var(--ink); }
+  .facts { padding: var(--space-4) var(--gutter) var(--space-5); }
+  .name { font-family: var(--font-display); font-weight: 600; font-size: var(--text-h3); line-height: 1.2; }
+  .pair { display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
+  .caption { padding: var(--space-3) var(--gutter); background: var(--paper); color: var(--muted); }
+
+  @media (max-width: 359px) { .actions { flex-direction: column; align-items: flex-start; } }
+
+  @media (min-width: 768px) and (max-width: 1023px) { .media { aspect-ratio: 16 / 10; } }
+
+  @media (min-width: 1024px) {
+    .hero { padding-top: clamp(24px, 2.6vw, 40px); }
+    .hero::before { bottom: var(--space-7); }
+    .h1-main { font-size: clamp(5rem, 8.1vw, 7.5rem); white-space: nowrap; }
+    .h1-sub { margin-top: var(--space-3); font-size: clamp(1.9rem, 3vw, 3rem); line-height: 52px; }
+    .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    h1 { grid-column: 1 / -1; grid-row: 1; }
+    .actions { grid-column: 2; grid-row: 1; align-self: end; margin: 0; }
+    .stage { display: grid; margin-top: clamp(24px, 2.6vw, 40px); grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, 437px) minmax(0, 923px) minmax(var(--gutter), 1fr); grid-template-rows: minmax(clamp(350px, 30vw, 500px), auto) var(--space-7); }
+    .media { grid-column: 3 / -1; grid-row: 1 / -1; margin: 0; aspect-ratio: auto; }
+    .side { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; }
+    .answers { flex: 1; display: flex; flex-direction: column; }
+    .answers button { flex: 1; min-height: 56px; position: relative; padding-inline: 0 var(--space-4); font-size: clamp(1.3rem, 1.75vw, 1.625rem); }
+    .answers button::before { content: ""; position: absolute; right: 100%; top: 0; bottom: -1px; width: 1000px; background: inherit; border-bottom: 1px solid var(--on-dark-line); }
+    .answers button:focus-visible { outline: none; z-index: 1; }
+    .answers button:focus-visible::after { content: ""; position: absolute; inset: 5px 5px 5px calc(-1 * var(--space-3)); outline: 3px solid var(--focus); }
+    .facts { padding: var(--space-4) var(--space-4) var(--space-4) 0; font-size: 1rem; }
+    .caption { grid-column: 2; grid-row: 2; align-self: end; padding: 0; }
+  }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>("#hero")!;
+  const buttons = [...hero.querySelectorAll<HTMLButtonElement>(".answers button")];
+  const renders = new Map([...hero.querySelectorAll<HTMLImageElement>(".render")].map((i) => [i.dataset.id!, i]));
+  let current = buttons[0].dataset.id!;
+  let layer = 1;
+
+  // Fetch the render as soon as the visitor aims at an answer
+  const warm = (id: string) => { renders.get(id)!.loading = "eager"; };
+
+  async function choose(btn: HTMLButtonElement) {
+    const id = btn.dataset.id!;
+    if (id === current) return;
+    current = id;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    hero.querySelectorAll<HTMLElement>("[data-f]").forEach((el) => { el.textContent = btn.dataset[el.dataset.f!] ?? ""; });
+    const img = renders.get(id)!;
+    warm(id);
+    await img.decode().catch(() => {});
+    if (current !== id) return;
+    const show = () => renders.forEach((r, key) => { if (key !== current) r.hidden = true; });
+    img.style.zIndex = String(++layer);
+    img.hidden = false;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show();
+    const anim = img.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
+      duration: matchMedia("(min-width: 1024px)").matches ? 600 : 350,
+      easing: "cubic-bezier(.2,.7,.2,1)",
+    });
+    anim.finished.then(show).catch(() => {});
+  }
+  buttons.forEach((b, i) => {
+    b.addEventListener("click", () => choose(b));
+    b.addEventListener("pointerenter", () => warm(b.dataset.id!));
+    b.addEventListener("focus", () => warm(b.dataset.id!));
+    b.addEventListener("keydown", (e) => {
+      const step = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const next = buttons[(i + step + buttons.length) % buttons.length];
+      next.focus();
+      choose(next);
+    });
+  });
+</script>

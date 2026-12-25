@@ -1,0 +1,62 @@
+/* Hallmark · shape: sentence and its answers · genre: modern-minimal · theme: custom · job: buy · idea: "Назва компанії починає речення, а кожен будинок його закінчує" · vibe: "broad bronze plane, plain facts, large renders"
+ * paper: #FFFFFF · surface: absolute · accent: #8A5C2B · display: Geologica · body: Golos Text · hero: sentence headline on a bronze field, four answers switch one render that runs off the right edge · nav: plain row of four scenarios and the phone, no capsule, no button · footer: continues the ink contacts block, logo on a white plate · imagery: client renders · signature: four answers that finish the headline and change the building
+ * axes: white/Geologica/bronze · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: R, the renders are many; the catalogue keeps all but one behind the row and the flat facts are set in type */
+/* Hallmark · waive 7b · stamp says surface: absolute, body text 12.36:1 and white on bronze 5.76:1 · the approved concept sets pure white paper as the logo's own ground */
+/* Hallmark · waive 39b · four full-width answer rows, each one line of display type · the answers finish the headline and must read as sentences, not as small controls */
+/* Hallmark · waive 59 · contacts and footer share one ink surface with a hairline between them · the concept makes the footer a continuation of the contacts block */
+/* Client design tokens, source: design/concept.md */
+:root {
+  --bronze-deep: #8A5C2B;
+  --bronze: #9E6F3C;
+  --ink: #2D3449;
+  --paper: #FFFFFF;
+  --mist: #E4E8F0;
+  --muted: #5B6275;
+  --bronze-press: #744C22;
+  --ink-press: #1F2435;
+  --on-dark-line: rgb(255 255 255 / .38);
+
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-accent: var(--bronze-deep);
+  --focus: var(--ink);
+
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+
+  --text-h1: clamp(2.5rem, 8vw, 7.5rem);
+  --text-h1-sub: clamp(1.5rem, 3.2vw, 3rem);
+  --text-h2: clamp(2rem, 1.2rem + 3.1vw, 3.5rem);
+  --text-h3: clamp(1.4375rem, 1.3rem + .6vw, 1.75rem);
+  --text-figure: clamp(2.75rem, 7.2vw, 6.5rem);
+  --text-body: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);
+  --text-small: .9375rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 144px;
+  --gutter: 20px;
+  --section: 80px;
+  --radius: 0px;
+  --container: 1360px;
+  --header-h: 64px;
+  --cut: 48px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --z-sticky: 5;
+  --z-nav: 20;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --section: var(--space-8); --cut: 96px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 80px; }
+}
